@@ -1,0 +1,256 @@
+<meta name="robots" content="noindex,nofollow">
+<title>Rositas handlingslista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;700&display=swap">
+
+<style>
+  :root{
+    --paper:#FFFFFF; --sunk:#F1F4F8; --ink:#101820; --ink-soft:#4A5564;
+    --line:#C9D2DC; --line-soft:#E3E9EF; --blue:#15618F; --blue-bg:#DEEAF4;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E151C; --sunk:#16202A; --ink:#EDF2F8; --ink-soft:#A7B4C2;
+      --line:#2B3744; --line-soft:#1C2630; --blue:#6FB6E2; --blue-bg:#14293A;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E151C; --sunk:#16202A; --ink:#EDF2F8; --ink-soft:#A7B4C2;
+    --line:#2B3744; --line-soft:#1C2630; --blue:#6FB6E2; --blue-bg:#14293A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Figtree",ui-sans-serif,system-ui,sans-serif;
+    font-size:1.12rem; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:40rem;margin:0 auto;padding-inline:20px;padding-block:0 4rem;}
+  h1,h2{font-family:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.015em;}
+
+  header{padding-block:2.6rem 1.4rem;border-bottom:3px solid var(--ink);margin-bottom:1.6rem;display:flex;flex-direction:column;gap:.7rem;}
+  header h1{font-size:clamp(2rem,1.6rem + 2vw,3rem);}
+  header p{margin:0;color:var(--ink-soft);font-size:1.05rem;max-width:40ch;}
+  header .where{
+    display:inline-block;align-self:flex-start;background:var(--blue-bg);
+    border:1px solid var(--blue);color:var(--blue);border-radius:3px;
+    padding:.4rem .8rem;font-weight:500;font-size:1rem;
+  }
+
+  .tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem;}
+  .tools button{
+    font-family:"Figtree",sans-serif;font-size:.95rem;font-weight:500;
+    background:var(--sunk);color:var(--ink);border:1px solid var(--line);
+    border-radius:4px;padding:.6rem 1rem;cursor:pointer;
+  }
+  .tools button:hover{border-color:var(--ink-soft);}
+  .tools button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .tools .hint{font-size:.9rem;color:var(--ink-soft);}
+  .tools .hint strong{color:var(--ink);font-weight:500;}
+  .tools .count{font-size:.95rem;color:var(--ink-soft);margin-left:auto;}
+
+  .grp{margin-bottom:2rem;break-inside:avoid;}
+  .grp h2{
+    font-size:1.35rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink);
+    margin-bottom:.3rem;
+  }
+  .grp ul{margin:0;padding:0;list-style:none;}
+  .grp li{border-bottom:1px solid var(--line-soft);}
+  .grp label{
+    display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;
+    padding:.85rem .2rem;cursor:pointer;min-height:3rem;
+  }
+  .grp input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;
+    width:1.6rem;height:1.6rem;margin:0;flex:none;
+    border:2px solid var(--ink-soft);border-radius:4px;background:var(--paper);
+    cursor:pointer;position:relative;
+  }
+  .grp input:checked{background:var(--blue);border-color:var(--blue);}
+  .grp input:checked::after{
+    content:"";position:absolute;left:.47rem;top:.14rem;
+    width:.42rem;height:.84rem;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(43deg);
+  }
+  .grp input:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+  .grp .txt{font-size:1.12rem;line-height:1.35;}
+  .grp .txt small{display:block;color:var(--ink-soft);font-size:.92rem;margin-top:.1rem;}
+  .grp label.done .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:2px;}
+  .grp label.done .txt small{text-decoration:none;}
+
+  .blank{margin-bottom:2rem;break-inside:avoid;}
+  .blank h2{font-size:1.35rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink);margin-bottom:.9rem;}
+  .blank p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.98rem;}
+  .lines{display:flex;flex-direction:column;gap:0;}
+  .lines .ln{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:.85rem .2rem;border-bottom:1px solid var(--line-soft);min-height:3rem;}
+  .lines .box{width:1.6rem;height:1.6rem;border:2px solid var(--ink-soft);border-radius:4px;flex:none;}
+  .lines .rule{height:1.2rem;border-bottom:1px dashed var(--line);}
+
+  .tip{
+    background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--blue);
+    border-radius:4px;padding:1.1rem 1.2rem;margin-bottom:2rem;
+  }
+  .tip h2{font-size:1.15rem;border:0;padding:0;margin-bottom:.4rem;}
+  .tip p{margin:0;font-size:1rem;color:var(--ink-soft);}
+  .tip p + p{margin-top:.5rem;}
+  .tip strong{color:var(--ink);}
+
+  footer{border-top:3px solid var(--ink);padding-top:1.2rem;display:flex;flex-direction:column;gap:.5rem;}
+  footer p{margin:0;font-size:.98rem;color:var(--ink-soft);}
+  footer .big{font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:1.15rem;color:var(--ink);}
+
+  @media print{
+    :root{--paper:#fff;--sunk:#fff;--ink:#000;--ink-soft:#333;--line:#999;--line-soft:#ccc;--blue:#000;--blue-bg:#fff;}
+    body{font-size:11.5pt;}
+    .tools{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    header{padding-top:0;}
+    .grp,.blank,.tip{page-break-inside:avoid;}
+    .grp input:checked{background:#fff;}
+    .grp input:checked::after{border-color:#000;}
+    a{text-decoration:none;color:#000;}
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <h1>Handlingslista<br>Vemdalen</h1>
+    <p>Det här är kompletteringen under veckan — det som tar slut när vi är åtta personer i en stuga. Storhandlingen är redan gjord på vägen upp.</p>
+    <span class="where">Närmast: ICA Klövsjö · även ICA Nära Vemdalsskalet och Björnrike</span>
+  </header>
+
+  <div class="tools">
+    <button type="button" id="reset">Nollställ</button>
+    <span class="hint">Skriv ut med <strong>Cmd+P</strong> (Mac) eller <strong>Ctrl+P</strong> — sidan är formaterad för papper</span>
+    <span class="count" id="count">0 av 0</span>
+  </div>
+
+  <div id="list">
+
+    <div class="grp">
+      <h2>Tar slut först</h2>
+      <ul>
+        <li><label><input type="checkbox" id="r1"><span class="txt">Mjölk<small>2–3 liter. Går åt till gröt, kaffe och matlagning</small></span></label></li>
+        <li><label><input type="checkbox" id="r2"><span class="txt">Bröd<small>Både matbröd och rostbröd</small></span></label></li>
+        <li><label><input type="checkbox" id="r3"><span class="txt">Smör</span></label></li>
+        <li><label><input type="checkbox" id="r4"><span class="txt">Ost<small>Både skivad och riven</small></span></label></li>
+        <li><label><input type="checkbox" id="r5"><span class="txt">Frukt<small>Bananer och äpplen — går åt som mellanmål hela dagarna</small></span></label></li>
+        <li><label><input type="checkbox" id="r6"><span class="txt">Kaffe</span></label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>Frukost</h2>
+      <ul>
+        <li><label><input type="checkbox" id="r7"><span class="txt">Ägg</span></label></li>
+        <li><label><input type="checkbox" id="r8"><span class="txt">Fil eller yoghurt</span></label></li>
+        <li><label><input type="checkbox" id="r9"><span class="txt">Havregryn</span></label></li>
+        <li><label><input type="checkbox" id="r10"><span class="txt">Müsli</span></label></li>
+        <li><label><input type="checkbox" id="r11"><span class="txt">Marmelad eller sylt</span></label></li>
+        <li><label><input type="checkbox" id="r12"><span class="txt">Skinka och pålägg</span></label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>Lunch och mellanmål</h2>
+      <ul>
+        <li><label><input type="checkbox" id="r13"><span class="txt">Soppa<small>Gulasch, tomat eller ärtsoppa</small></span></label></li>
+        <li><label><input type="checkbox" id="r14"><span class="txt">Korv och korvbröd</span></label></li>
+        <li><label><input type="checkbox" id="r15"><span class="txt">Kanelbullar eller kex<small>Till matsäcken i backen</small></span></label></li>
+        <li><label><input type="checkbox" id="r16"><span class="txt">Chokladpulver<small>Till termosen</small></span></label></li>
+        <li><label><input type="checkbox" id="r17"><span class="txt">Saft eller läsk</span></label></li>
+        <li><label><input type="checkbox" id="r18"><span class="txt">Snacks</span></label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>Till middagarna</h2>
+      <ul>
+        <li><label><input type="checkbox" id="r19"><span class="txt">Potatis</span></label></li>
+        <li><label><input type="checkbox" id="r20"><span class="txt">Gul lök</span></label></li>
+        <li><label><input type="checkbox" id="r21"><span class="txt">Gurka och tomat</span></label></li>
+        <li><label><input type="checkbox" id="r22"><span class="txt">Grädde</span></label></li>
+        <li><label><input type="checkbox" id="r23"><span class="txt">Crème fraiche</span></label></li>
+        <li><label><input type="checkbox" id="r24"><span class="txt">Ketchup</span></label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>Hushåll</h2>
+      <ul>
+        <li><label><input type="checkbox" id="r25"><span class="txt">Hushållspapper</span></label></li>
+        <li><label><input type="checkbox" id="r26"><span class="txt">Toapapper</span></label></li>
+        <li><label><input type="checkbox" id="r27"><span class="txt">Diskmedel</span></label></li>
+        <li><label><input type="checkbox" id="r28"><span class="txt">Sopsäckar</span></label></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="blank">
+    <h2>Eget</h2>
+    <p>Skriv upp det som saknas här.</p>
+    <div class="lines">
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+      <div class="ln"><span class="box"></span><span class="rule"></span></div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <h2>Två saker att veta i butiken</h2>
+    <p><strong>ICA Klövsjö</strong> ligger närmast Storhogna och tar emot beställningar från Systembolaget — vill någon ha vin eller öl går det att beställa dit i förväg.</p>
+    <p>Alla ICA Nära i området har <strong>apoteksombud</strong>. Närmaste riktiga apotek ligger i Svenstavik eller Hede.</p>
+  </div>
+
+  <footer>
+    <p class="big">Rigelvägen 6, Storhogna Solsidan · 3–10 januari</p>
+    <p>Bobbo: 0684-300 01 är turistinformationen i Vemdalen. Vid sjukdom: 1177. Akut: 112.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "rosita-handlingslista-2027-01";
+  var root = document.getElementById('list');
+  var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
+  var countEl = document.getElementById('count');
+  var resetBtn = document.getElementById('reset');
+
+  function load(){
+    try{ var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : {}; }
+    catch(e){ return {}; }
+  }
+  function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function paint(b){ var l = b.closest('label'); if(l) l.classList.toggle('done', b.checked); }
+  function refresh(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    countEl.textContent = done + ' av ' + boxes.length;
+  }
+
+  var state = load();
+  boxes.forEach(function(b){
+    if(state[b.id]) b.checked = true;
+    paint(b);
+    b.addEventListener('change', function(){
+      paint(b);
+      var s = load();
+      if(b.checked){ s[b.id] = 1; } else { delete s[b.id]; }
+      save(s); refresh();
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; paint(b); });
+    save({}); refresh();
+  });
+
+  refresh();
+})();
+</script>
